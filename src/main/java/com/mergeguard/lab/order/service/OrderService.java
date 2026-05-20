@@ -14,15 +14,21 @@ public class OrderService {
 
     public void processPayment(Long orderId) {
 
-        validateOrder(orderId);
-
-        paymentProvider.requestPayment(orderId);
+    	validateOrder(orderId);
+    	validatePaymentSecurity(orderId);
+    	paymentProvider.requestPayment(orderId);
     }
 
     private void validateOrder(Long orderId) {
 
         if (orderId == null) {
             throw new RuntimeException("INVALID_ORDER");
+        }
+    }
+    private void validatePaymentSecurity(Long orderId) {
+
+        if (orderId <= 0) {
+            throw new RuntimeException("INVALID_PAYMENT_REQUEST");
         }
     }
 }
