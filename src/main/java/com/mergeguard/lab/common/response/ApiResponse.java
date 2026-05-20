@@ -1,5 +1,7 @@
 package com.mergeguard.lab.common.response;
 
+import java.time.LocalDateTime;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -7,15 +9,16 @@ import lombok.Getter;
 @AllArgsConstructor
 public class ApiResponse<T> {
 
-    private boolean success;
-    private T data;
-    private String message;
+	private boolean success;
+	private T data;
+	private String message;
+	private String timestamp;
 
     public static <T> ApiResponse<T> success(T data) {
-        return new ApiResponse<>(true, data, null);
+        return new ApiResponse<>(true, data, null, LocalDateTime.now().toString());
     }
 
     public static <T> ApiResponse<T> fail(String message) {
-        return new ApiResponse<>(false, null, message);
+        return new ApiResponse<>(false, null, message, LocalDateTime.now().toString());
     }
 }
