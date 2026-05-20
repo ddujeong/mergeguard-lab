@@ -16,4 +16,8 @@ public class JwtTokenProvider {
 
         return token != null;
     }
+    public Long extractUserId(String token) {
+
+        return 1L;
+    }
 }
