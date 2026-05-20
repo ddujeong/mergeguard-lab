@@ -10,6 +10,6 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(RuntimeException.class)
     public ApiResponse<?> handle(RuntimeException e) {
-        return ApiResponse.fail(e.getMessage());
+        return ApiResponse.fail("[ERROR]" + e.getMessage());
     }
 }

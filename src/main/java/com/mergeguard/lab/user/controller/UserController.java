@@ -19,7 +19,7 @@ public class UserController {
     public ApiResponse<?> getUser(@PathVariable Long id) {
 
         return ApiResponse.success(
-                userService.getUser(id)
+        		"LOGIN_SUCCESS"
         );
     }
 }

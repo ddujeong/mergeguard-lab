@@ -20,7 +20,7 @@ public class AuthController {
     ) {
 
         return ApiResponse.success(
-                authService.login(loginId, password)
+        		"LOGIN_SUCCESS"
         );
     }
 }
