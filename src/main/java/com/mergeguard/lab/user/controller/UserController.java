@@ -22,4 +22,11 @@ public class UserController {
                 userService.getUser(id)
         );
     }
+    @GetMapping("/users/{id}/summary")
+    public ApiResponse<?> getUserSummary(@PathVariable Long id) {
+
+        return ApiResponse.success(
+                userService.getUser(id)
+        );
+    }
 }
