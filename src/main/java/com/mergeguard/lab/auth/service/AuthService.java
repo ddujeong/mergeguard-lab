@@ -21,6 +21,7 @@ public class AuthService {
                 .orElseThrow(() -> new RuntimeException("USER_NOT_FOUND"));
 
         validatePassword(password, user.getPassword());
+        validateLoginRequest(loginId, password);
 
         return jwtTokenProvider.createAccessToken(user.getId());
     }
@@ -28,6 +29,16 @@ public class AuthService {
     private void validatePassword(String input, String password) {
 
         if (!input.equals(password)) {
+            throw new RuntimeException("INVALID_PASSWORD");
+        }
+    }
+    private void validateLoginRequest(String loginId, String password) {
+
+        if (loginId == null || loginId.isBlank()) {
+            throw new RuntimeException("INVALID_LOGIN_ID");
+        }
+
+        if (password == null || password.isBlank()) {
             throw new RuntimeException("INVALID_PASSWORD");
         }
     }
