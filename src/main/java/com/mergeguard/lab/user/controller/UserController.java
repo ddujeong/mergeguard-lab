@@ -15,7 +15,7 @@ public class UserController {
 
     private final UserService userService;
 
-    @GetMapping("/users/{id}")
+    @GetMapping("/users/{id}/profile")
     public ApiResponse<?> getUser(@PathVariable Long id) {
 
         return ApiResponse.success(

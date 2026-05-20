@@ -22,7 +22,8 @@ public class UserService {
         return UserResponse.builder()
                 .id(user.getId())
                 .loginId(user.getLoginId())
-                .nickname(user.getNickname())
+                .displayName(user.getNickname())
+                .profileStatus("ACTIVE")
                 .build();
     }
 }
