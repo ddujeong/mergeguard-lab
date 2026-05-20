@@ -7,7 +7,8 @@ import lombok.Getter;
 @Builder
 public class UserResponse {
 
-    private Long id;
-    private String loginId;
-    private String nickname;
+	private Long id;
+	private String loginId;
+	private String displayName;
+	private String profileStatus;
 }
